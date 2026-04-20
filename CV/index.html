@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurrotul A'yun - Teknik Sipil</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff69b4;
+            --pink-light: #ffb6c1;
+            --pink-dark: #ff1493;
+            --white: #fffefe;
+            --gray: #666;
+            --shadow: 0 10px 30px rgba(255,105,180,0.3);
+            --blue-steel: #4682b4;
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffddf5 100%);
+            min-height: 100vh;
+            color: var(--gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--pink);
+        }
+
+        /* Hero - Teknik Sipil Animations */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Civil Engineering Floating Elements */
+        .civil-floating {
+            position: absolute;
+            animation: civilFloat 8s ease-in-out infinite;
+            color: var(--pink-light);
+            font-size: 1.5rem;
+        }
+
+        .crane { top: 15%; left: 5%; animation-delay: 0s; }
+        .building { top: 50%; right: 10%; animation-delay: 2s; font-size: 2rem; }
+        .bridge { bottom: 25%; left: 20%; animation-delay: 4s; }
+        .hardhat { top: 30%; right: 20%; animation-delay: 1s; }
+
+        @keyframes civilFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            33% { 
+                transform: translateY(-15px) rotate(2deg) scale(1.05);
+            }
+            66% { 
+                transform: translateY(-25px) rotate(-1deg) scale(0.95);
+            }
+        }
+
+        /* Building Background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(70,130,180,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,105,180,0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,105,180,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--pink);
+            border: 2px solid var(--pink-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--pink-light);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .profile-pic {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--pink-light), var(--pink), var(--blue-steel));
+            border-radius: 20px;
+            margin: 0 auto 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-pic::before {
+            content: '🏗️';
+            position: absolute;
+            font-size: 4rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Organization */
+        .org-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .org-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--pink);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .org-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--blue-steel));
+        }
+
+        .org-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,105,180,0.3);
+        }
+
+        .org-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--pink-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .org-role {
+            color: var(--pink);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .org-period {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills - Civil Engineering */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border: 1px solid rgba(255,105,180,0.2);
+            position: relative;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--blue-steel));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--pink-light), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--blue-steel));
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, var(--pink-light), var(--blue-steel));
+        }
+
+        .project-image::after {
+            content: '🏢';
+            position: absolute;
+            font-size: 3rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--pink);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(45deg, var(--pink), var(--pink-dark));
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .projects-grid, .org-grid { grid-template-columns: 1fr; }
+            .stats { flex-direction: column; gap: 1rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-hard-hat"></i>
+                Qurrotul A'yun
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#org" class="nav-link">Organisasi</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Teknik Sipil -->
+    <section id="home" class="hero">
+        <!-- Civil Engineering Animations -->
+        <i class="fas fa-hard-hat civil-floating crane"></i>
+        <i class="fas fa-building civil-floating building"></i>
+        <i class="fas fa-bridge civil-floating bridge"></i>
+        <i class="fas fa-tools civil-floating hardhat"></i>
+        
+        <div class="hero-content fade-in" style="text-align: justify;">
+    <h1 style="text-align: center;">Halo, Saya Qurrotul A'yun! 👷‍♀️</h1>
+
+    <p style="text-align: justify; line-height: 1.8;">
+        Mahasiswa Teknik Konstruksi Bangunan Air yang passionate dalam desain struktur bangunan air,
+        analisis bangunan air, dan teknologi konstruksi modern pada proyek-proyek sumber daya air.
+    </p>
+
+    <div class="hero-buttons" style="text-align: center;">
+        <a href="#projects" class="btn btn-primary">🏗️ Lihat Proyek</a>
+        <a href="#contact" class="btn btn-secondary">📞 Hubungi Saya</a>
+    </div>
+</div>
+</section>
+
+    <!-- About -->
+<section id="about" class="about">
+    <h2 class="section-title fade-in">Tentang Saya</h2>
+
+    <div class="about-grid">
+        <div class="fade-in">
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; text-align: justify; line-height: 1.8;">
+                Mahasiswa aktif semester 8 Departemen Teknik Infrastruktur Sipil di Institut Teknologi
+                Sepuluh Nopember yang ingin belajar tentang hal baru dalam kehidupan sipil dan bisnis.
+                Saya juga ingin mengembangkan softskill dan hard skill dalam bidang kepemimpinan dan
+                teknik sipil, khususnya bangunan air.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">3.50</div>
+                    <div>IPK</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">8+</div>
+                    <div>Proyek</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-number">1+</div>
+                    <div>Magang</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foto Profil -->
+        <div class="profile-pic fade-in">
+            <img src="img/profil.jpg" alt="Foto Profil" style="
+                width: 300px;
+                height: 300px;
+                object-fit: cover;
+                border-radius: 20px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            ">
+        </div>
+    </div>
+</section>
+
+    <!-- Organization -->
+<section id="org" style="background: rgba(255,255,255,0.5); padding: 80px 5%;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title fade-in">Pengalaman Organisasi & Magang</h2>
+
+        <!-- Baris Atas 3 Card -->
+        <div class="org-grid" style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        ">
+            <div class="org-card fade-in">
+                <div class="org-title">Himpunan Mahasiswa Diploma Sipil</div>
+                <div class="org-role">Anggota Internal</div>
+                <div class="org-period">2024 - 2025</div>
+                <p>Mengelola SDM pengurus, database alumni, dan event tech seminar.</p>
+            </div>
+
+            <div class="org-card fade-in">
+                <div class="org-title">D'Village 12th</div>
+                <div class="org-role">Workshop</div>
+                <div class="org-period">2023 - 2024</div>
+                <p>Membuat susunan acara, mengundang narasumber, dan mengatur teknis lapangan.</p>
+            </div>
+
+            <div class="org-card fade-in">
+                <div class="org-title">ITS Mengajar</div>
+                <div class="org-role">Member Sponsorship</div>
+                <div class="org-period">2023 - 2024</div>
+                <p>Kompetisi desain poster dan branding kampus.</p>
+            </div>
+        </div>
+
+        <!-- Baris Bawah 1 Card Tengah -->
+        <div style="
+            display: flex;
+            justify-content: center;
+        ">
+            <div class="org-card fade-in" style="max-width: 350px; width: 100%;">
+                <div class="org-title">Magang Wajib</div>
+                <div class="org-role">Kontraktor PT. Bumi Karsa</div>
+                <div class="org-period">Juli 2025 - Desember 2025</div>
+                <p>Pengawasan lapangan, pembuatan laporan harian, dan membantu quantity surveyor.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Skills -->
+<section id="skills" class="skills">
+    <h2 class="section-title fade-in">Skills</h2>
+
+    <div class="skills-grid" style="
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        text-align: center;
+    ">
+
+        <!-- Skill 1 -->
+        <div class="skill-card fade-in">
+            <img src="img/arcgis.jpg" alt="ArcGIS" style="
+                width: 70px;
+                height: 70px;
+                object-fit: contain;
+                margin-bottom: 15px;
+            ">
+            <h3>ArcGIS</h3>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="skill-card fade-in">
+            <img src="img/hecras.jpg" alt="HEC-RAS" style="
+                width: 70px;
+                height: 70px;
+                object-fit: contain;
+                margin-bottom: 15px;
+            ">
+            <h3>HEC-RAS</h3>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="skill-card fade-in">
+            <img src="img/delft3d.jpg" alt="Delft 3D" style="
+                width: 70px;
+                height: 70px;
+                object-fit: contain;
+                margin-bottom: 15px;
+            ">
+            <h3>Delft 3D</h3>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="skill-card fade-in">
+            <img src="img/mikezero.jpg" alt="Mike Zero" style="
+                width: 70px;
+                height: 70px;
+                object-fit: contain;
+                margin-bottom: 15px;
+            ">
+            <h3>Mike Zero</h3>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Projects -->
+<section id="projects" class="projects">
+    <h2 class="section-title fade-in">Featured Projects</h2>
+
+    <div class="projects-grid" style="
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    ">
+
+        <!-- Project 1 -->
+        <div class="project-card fade-in">
+            <div class="project-image">
+                <img src="img/drainase.jpg" alt="Perancangan Drainase" style="
+                    width: 100%;
+                    height: 220px;
+                    object-fit: cover;
+                    border-radius: 15px 15px 0 0;
+                ">
+            </div>
+
+            <div class="project-content">
+                <h3>Perancangan Drainase</h3>
+            </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card fade-in">
+            <div class="project-image">
+                <img src="img/pantai.jpg" alt="Bangunan Pengaman Pantai" style="
+                    width: 100%;
+                    height: 220px;
+                    object-fit: cover;
+                    border-radius: 15px 15px 0 0;
+                ">
+            </div>
+
+            <div class="project-content">
+                <h3>Perancangan Bangunan Pengaman Pantai</h3>
+            </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card fade-in">
+            <div class="project-image">
+                <img src="img/proyek.jpg" alt="Proyek Terintegrasi" style="
+                    width: 100%;
+                    height: 220px;
+                    object-fit: cover;
+                    border-radius: 15px 15px 0 0;
+                ">
+            </div>
+
+            <div class="project-content">
+                <h3>Proyek Terintegrasi</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title fade-in">Hubungi Saya</h2>
+        <div class="contact-grid">
+            <div class="fade-in">
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>qurrotul2609@email.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>+62 877-8579-0756</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                    <div>
+                        <h4>Linkedin</h4>
+                        <p>linkedin.com/in/qurrotulayun</p>
